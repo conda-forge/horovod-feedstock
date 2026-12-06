@@ -1,3 +1,5 @@
+DOCKER_PLATFORM:
+- linux/amd64
 c_stdlib:
 - sysroot
 c_stdlib_version:
@@ -17,7 +19,7 @@ cxx_compiler_version:
 docker_image:
 - quay.io/condaforge/linux-anvil-x86_64:alma10
 flatbuffers:
-- 25.9.23
+- 25.12.19
 libabseil:
 - '20260107'
 libboost_headers:
@@ -35,9 +37,9 @@ pin_run_as_build:
     min_pin: x.x
     max_pin: x.x
 python:
-- 3.10.* *_cpython
+- 3.14.* *_cp314
 pytorch:
-- '2.12'
+- '2.14'
 target_platform:
 - linux-64
 tensorflow:
