@@ -1,0 +1,26 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: njzjz-bot <njzjz.bot@gmail.com>
+Date: Sat, 12 Dec 2026 10:48:00 +0800
+Subject: [PATCH] feat: compile horovod.torch with C++20 for PyTorch 2.14+
+
+PyTorch 2.14 raised its minimum C++ standard requirement from C++17 to
+C++20. Select C++20 when building against PyTorch >= 2.14.0.
+---
+ horovod/torch/CMakeLists.txt | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/horovod/torch/CMakeLists.txt b/horovod/torch/CMakeLists.txt
+index d54329d9ff..e9b6b41c1a 100644
+--- a/horovod/torch/CMakeLists.txt
++++ b/horovod/torch/CMakeLists.txt
+@@ -63,7 +63,9 @@ list(APPEND PYTORCH_LINKER_LIBS ${Pytorch_LIBRARIES})
+ parse_version(${Pytorch_VERSION} VERSION_DEC)
+ add_definitions(-DPYTORCH_VERSION=${VERSION_DEC} -DTORCH_API_INCLUDE_EXTENSION_H=1)
+ set(Pytorch_CXX11 ${Pytorch_CXX11} PARENT_SCOPE)
+-if(NOT Pytorch_VERSION VERSION_LESS "2.1.0")
++if(NOT Pytorch_VERSION VERSION_LESS "2.14.0")
++    set(CMAKE_CXX_STANDARD 20)
++elseif(NOT Pytorch_VERSION VERSION_LESS "2.1.0")
+     set(CMAKE_CXX_STANDARD 17)
+ elseif(NOT Pytorch_VERSION VERSION_LESS "1.5.0")
+     set(CMAKE_CXX_STANDARD 14)
