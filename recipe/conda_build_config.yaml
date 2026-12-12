@@ -4,5 +4,6 @@ mpi:
 
 tensorflow:
 - '2.21'
+# Match the common libabseil build shared by tensorflow 2.21 and pytorch 2.14.
 libabseil:
-- '20260107'
+- '20260526'

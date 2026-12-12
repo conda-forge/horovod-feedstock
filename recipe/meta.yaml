@@ -14,6 +14,7 @@ source:
     - 0002-skip-python-for-crosscompiling.patch
     - 3957.patch
     - 3998.patch
+    - pytorch214_cxx20.patch
     - 4313.patch
     - 4314.patch
     - fix_statusor.patch
@@ -21,11 +22,12 @@ source:
     - use_nvcc_gencode.patch
 
 build:
-  number: 21
+  number: 22
   skip: true  # [win]
   # pytorch/tensorflow builds in conda-forge are 12+ only
   skip: true  # [cuda_compiler_version in ("11.8",)]
-  skip: true  # [py==313]
+  # TensorFlow 2.21 on conda-forge supports Python 3.11-3.13 (no 3.14 yet).
+  skip: true  # [py>=314]
   skip: true  # [aarch64 and cuda_compiler_version != "None"]
   skip: true  # [aarch64]
   skip: true  # [osx]
